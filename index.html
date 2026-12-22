@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>우리 가게 · 가족 일정표</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#203a35;font:16px/1.5 "Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid #d8dfda;background:white;padding:10px 13px;border-radius:11px;max-width:100%;min-width:0}
+button{font-weight:700;cursor:pointer;min-height:44px;display:inline-flex;gap:7px;align-items:center;justify-content:center}button:hover{filter:brightness(.95)}button:active{transform:scale(.98)}:focus-visible{outline:3px solid #ffa047;outline-offset:1px}
+input,textarea{width:100%}textarea{resize:vertical}svg{height:21px;width:21px;flex:none;vertical-align:middle}
+h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:-1.2px}h2{font-size:21px;letter-spacing:-.7px}h3{font-size:18px}
+.row,header,nav,.bar,.actions,.stats{display:flex;align-items:center;gap:10px}.bar,header{justify-content:space-between;flex-wrap:wrap}.actions{flex-wrap:wrap;gap:7px}
+.wrap{width:min(1140px,94%);margin:auto}
+header{min-height:78px}.logo{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:900;letter-spacing:-1px}
+.logo svg{background:#0b6256;color:white;width:39px;height:39px;border-radius:13px;padding:7px}
+.top{background:#fff;box-shadow:0 1px 0 #dce2dc}nav{gap:24px}nav button{background:none;border:none;border-radius:0;color:#62736e;padding:11px 3px;border-bottom:3px solid transparent}nav .on{color:#086051;border-color:#086051}
+.muted,small{font-size:14px;color:#637670}.hint{font-size:13px;color:#6b7873;margin:16px 0}.chip{background:#e3f3eb;color:#155d4b;border-radius:7px;font-size:13px;padding:4px 8px;font-weight:bold;display:inline-block}.orange{background:#fff0df;color:#a24712}.red{background:#ffe5db;color:#a8311a}.blue{background:#e9eeff;color:#374f8c}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 337px;gap:24px;align-items:start;margin-top:22px}.stack{display:grid;gap:14px;min-width:0}
+.card,.order,dialog{background:white;border:1px solid #e0e4df;border-radius:19px;padding:20px;box-shadow:0 3px 6px #0a291704;min-width:0}
+.hero{background:#104f46;color:white;border:none;padding:23px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 95% 5%,#47a78666,transparent 61%);pointer-events:none}
+.hero>*{position:relative}.hero p{color:#cfebe2;margin:8px 0 18px;font-size:15px}.hero h2{font-size:25px}
+.primary{background:#096252;color:white;border-color:transparent}.call{background:#ffcf7c;color:#382909;border:0;width:100%;min-height:60px;font-size:20px}
+.plain{background:none;border:0;padding:6px;color:#286351}.light{background:#eef6f3;color:#155c50;border-color:transparent}.hero .plain{color:#fff;width:100%;margin-top:6px}
+.stats{gap:0;border-radius:15px;border:1px solid #e1e5dd;background:white;padding:15px 0}.stat{flex:1;padding:0 17px;border-right:1px solid #e3e8e4;flex-wrap:wrap;display:flex;align-items:center;gap:9px;justify-content:space-between}.stat:last-child{border:none}.stat b{font-size:25px}.stat span{font-size:14px;color:#526559}
+.order{display:grid;grid-template-columns:87px 1fr;gap:16px;padding:17px 19px}.time{font-size:21px;font-weight:bold;border-right:1px solid #e7ebe5;letter-spacing:-.4px}.time small{font-weight:400;display:block;margin-top:4px}.order h3{margin:7px 0 3px;font-size:19px}.order .actions{margin-top:12px}
+.order button,.small{padding:8px 12px;font-size:14px;min-height:40px}.order .muted{margin-top:4px}.late{border-left:4px solid #df673c}
+
+button svg{width:19px}aside{position:sticky;top:14px}main{margin-bottom:30px;min-width:0}hr{border:none;border-top:1px solid #e3e9e5;margin:14px 0}
+.cal button{padding:8px;min-height:40px}.cal{gap:5px}.cal input{width:155px;padding:8px;font-size:15px}
+dialog{width:min(540px,94vw);color:inherit;max-height:92dvh;padding:24px}dialog::backdrop{background:#071e1ca8}dialog label{display:grid;gap:5px;font-size:14px;font-weight:bold;min-width:0}dialog label input,dialog select{font-weight:400;font-size:16px;width:100%}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.big{width:100%;font-size:18px;min-height:52px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:14px 20px;border-radius:14px;color:white;background:#132f2b;max-width:92%;width:max-content;box-shadow:0 4px 20px #0022;z-index:8}
+footer{padding:18px 0 36px;border-top:1px solid #d8e0da}.unit{min-height:112px}meter{width:100%;height:15px}label small{font-weight:400}
+#quick{display:none}.jobs{display:grid;gap:12px}.line{margin:7px 0}.role{padding:7px 9px;font-weight:700}.zero{padding:36px 15px;text-align:center}
+@media(max-width:880px){.grid{grid-template-columns:1fr;margin-top:10px}aside{position:static}.hero{display:none}#quick{display:flex;position:sticky;top:0;z-index:4;padding:10px 0;background:#f5f5ef;gap:9px}#quick button{font-size:17px;flex:auto;min-height:51px}
+header{min-height:64px}.order{grid-template-columns:69px minmax(0,1fr);padding:15px;gap:11px}.time{font-size:19px}.order button{padding:8px 10px}.stat{flex-direction:column;gap:1px;padding:0 5px}.stat b{font-size:22px}.stats{padding:10px 0}.stat span{font-size:13px}
+nav{justify-content:space-between;gap:5px}nav button{font-size:15px}.logo{font-size:20px}h1{font-size:24px}.top small{display:none}.wrap{width:93%}.stack{gap:12px}.card,dialog{padding:16px}.pair{gap:9px}input,select{padding:10px}.grid{gap:4px}.hint{margin:10px 0}.cal input{width:144px}dialog .actions button{flex-grow:1}.order h3{font-size:18px}}
+@media(max-width:390px){nav svg{display:none}.order{grid-template-columns:58px minmax(0,1fr);padding:12px;gap:9px}.time{font-size:17px}.pair{grid-template-columns:1fr}#quick button{font-size:16px}.logo{gap:5px} .order .actions{gap:5px}}
+</style></head>
+<body>
+<div class="top"><div class="wrap">
+<header><div class="logo"><span id="brand"></span>우리 가게 <span class="chip orange">체험판</span></div>
+<div class="row"><small>가족 역할</small><select aria-label="가족 역할" id="who" class="role"><option>어머니</option><option>나</option><option>동생</option></select></div></header>
+<nav id="nav"></nav></div></div>
+<div class="wrap">
+<div id="quick"><button class="primary" data-do="voice">말로 주문 받기</button><button data-do="new">＋ 직접 입력</button></div>
+<div class="grid"><main id="main"></main><aside class="stack" id="side"></aside></div>
+<footer class="bar"><small id="notice">실제 고객 정보는 입력하지 마세요. 예시 데이터 · 이 브라우저에만 저장됩니다. 가족 공유와 휴대폰 알림은 연결 전입니다.</small><button class="plain" data-do="reset">예시로 초기화</button></footer>
+</div>
+<dialog id="modal"></dialog><div id="toast" role="status" hidden></div>
+<script>
+const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const paths={
+shop:'M4 10v11h16V10 M3 3h18l1 6a3.35 3.35 0 0 1-6.65 0A3.35 3.35 0 0 1 9 9a3.5 3.5 0 0 1-7 0z M9 21v-6h6v6',
+cal:'M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4 M8 15l3 3 5-5',
+box:'M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M7 5l9 5',
+search:'M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0 M16 16l6 6',
+mic:'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0z M5 10v1a7 7 0 0 0 14 0v-1 M12 18v4 M9 22h6',
+edit:'M4 16L17 3l4 4L8 20l-5 1z M14 6l4 4',
+clock:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M12 6v6l4 2'}
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
+$('brand').innerHTML=icon('shop');$('quick').firstElementChild.insertAdjacentHTML('afterbegin',icon('mic'))
+
+const pad=n=>String(n).padStart(2,'0'),date=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>date(new Date()),tm=d=>pad(d.getHours())+':'+pad(d.getMinutes()),plus=(d,n)=>new Date(d.getTime()+n*60000)
+function step(day,by){const d=new Date(day+'T12:00');d.setDate(d.getDate()+by);return date(d)}
+const key='shop-demo-k7m4-v1', uid=()=>Date.now()+'-'+Math.random().toString(16).slice(2)
+let day=today(),tab=0,filter='',needle='',when='',rec,timer,db
+const done=o=>['완료','취소'].includes(o.state), stamp=o=>new Date(o.day+'T'+o.time), overdue=o=>!done(o)&&stamp(o)<new Date(),sort=(a,b)=>stamp(a)-stamp(b)
+const roles=['어머니','나','동생'],types=['배달','매장 수령','일반 일정']
+function initial(){
+const data=[
+['09:00','거래처A','생수 2박스','나','완료',0,'예시 주소 A'],
+['12:30','거래처B','쌀 3포','동생','완료',0,'예시 주소 B'],
+['15:30','거래처C','생수 5박스','','접수',0,'예시 주소 C'],
+['18:30','거래처D','쌀 1포','나','배달 중',0,'예시 주소 D'],
+['19:40','거래처E','종이컵 4묶음','','접수',1,''],
+['20:00','창고 정리','내일 배송분 미리 준비','동생','접수',2,'']]
+
+return {jobs:data.map(([time,name,goods,owner,state,t,addr],i)=>({id:uid(),day,time,name,goods,owner,state,type:types[t],addr,note:i===2?'도착 전 연락 부탁드립니다.':'',tel:''})),
+items:[['생수','박스','A-1',8,10],['쌀','포','A-2',24,5],['종이컵','묶음','B-1',32,8]].map(([name,unit,loc,qty,min])=>({id:uid(),name,unit,loc,qty,min})),log:[]}}
+function notify(msg){clearTimeout(timer);$('toast').textContent=msg;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,2600)}
+function persist(){try{localStorage.setItem(key,JSON.stringify(db))}catch{$('notice').textContent='브라우저 저장이 제한되어 창을 닫으면 변경 내용이 사라집니다.'}}
+try{db=JSON.parse(localStorage.getItem(key))}catch{}if(!db){db=initial();persist()}
+const act=(cmd,label,cls='',id='')=>'<button type="button" class="'+cls+'" data-do="'+cmd+'" data-id="'+esc(id)+'">'+label+'</button>'
+const chip=(label,c='')=>'<span class="chip '+c+'">'+esc(label)+'</span>'
+const empty=t=>'<div class="card zero muted">'+t+'</div>'
+const current=() => db.jobs.filter(o=>o.day===day||day===today()&&o.day<day&&!done(o)).sort((a,b)=>Number(done(a))-Number(done(b))||sort(a,b))
+const count=(t,n,c='')=>'<div class="stat"><span>'+t+'</span><b style="color:'+c+'">'+n+'</b></div>'
+function job(o,history=false){
+const late=overdue(o),closed=done(o),near=!closed&&!late&&stamp(o)-Date.now()<=1800000
+const next=o.type==='배달'?'출발':'준비 완료'
+return '<article class="order '+(late?'late':'')+'"><div class="time">'+esc(o.time)+'<small>'+esc(o.type)+'</small>'+(history||day!==o.day?'<small>'+esc(o.day)+'</small>':'')+'</div><div><div class="bar"><div class="actions" style="margin:0">'+chip(!closed&&!o.owner?'미배정':o.state,closed?'':!o.owner?'orange':'blue')+(late?chip('시간 지남','red'):near?chip('30분 이내','orange'):'')+'</div><small>'+esc(o.owner||'')+'</small></div><h3>'+esc(o.name)+'</h3><p>'+esc(o.goods)+'</p>'+
+([o.addr,o.tel,o.note].filter(Boolean).map(s=>'<p class="muted">'+esc(s)+'</p>').join(''))+
+'<div class="actions">'+(!closed?(!o.owner?act('take',o.type==='배달'?'제가 갈게요':'제가 맡을게요','primary',o.id):act('advance',o.state==='접수'&&o.type!==types[2]?next:'완료 처리','primary',o.id)):'')+
+act('edit',closed?'상세 보기':'수정','light',o.id)+(closed?act('copy','다시 주문','',o.id):'')+'</div></div></article>'}
+function render(){
+$('nav').innerHTML=['하루 일정','주문 내역','창고 재고'].map((t,i)=>act('nav',icon(['cal','search','box'][i])+t,i===tab?'on':'',i)).join('')
+const low=db.items.filter(i=>i.qty<=i.min), open=db.jobs.filter(o=>!done(o)).sort(sort)
+$('side').innerHTML='<div class="card hero"><h2>주문이 들어왔나요?</h2><p>“두 시간 뒤 거래처F로 생수 세 박스 배달, 뒷문으로”</p>'+act('voice',icon('mic')+'말로 주문 받기','call')+act('new',icon('edit')+'직접 입력하기','plain')+'</div>'+
+'<div class="card"><div class="bar"><h3>가족별 남은 일</h3>'+chip('오늘')+'</div><hr>'+
+[...roles,''].map(r=>'<div class="bar line"><span>'+(r||'아직 안 맡은 일')+'</span><b>'+open.filter(o=>o.day<=today()&&o.owner===r).length+'건</b></div>').join('')+'</div>'+
+(low.length&&tab!==2?'<div class="card"><div class="bar"><h3>재고 확인</h3>'+act('warehouse','창고 열기 ›','plain')+'</div>'+low.map(i=>'<div class="bar line">'+esc(i.name)+chip(i.qty+i.unit+' 남음','orange')+'</div>').join('')+'</div>':'')
+if(tab===2)return stock()
+const rows=current(), active=rows.filter(o=>!done(o)),list=filter==='unassigned'?active.filter(o=>!o.owner):filter==='open'?active:rows
+const d=new Date(day+'T12:00')
+if(tab===0){
+$('main').innerHTML='<div class="stack"><div class="bar"><h1>'+d.toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'short'})+'</h1><div class="row cal">'+act('prev','‹','')+'<input aria-label="일정 날짜" id="date" type="date" value="'+day+'">'+act('next','›')+act('today','오늘','light')+'</div></div>'+
+'<div class="stats">'+count('전체 일정',rows.length)+count('미배정',active.filter(o=>!o.owner).length,'#b75a18')+count('시간 지남',active.filter(overdue).length,'#bd4933')+count('완료',rows.filter(o=>o.state==='완료').length,'#096252')+'</div>'+
+'<div class="bar"><div class="actions">'+[['','전체'],['open','남은 일'],['unassigned','미배정']].map(([v,t])=>act('filter',t,'small '+(filter===v?'primary':''),v)).join('')+'</div>'+act('schedule','＋ 일정','plain')+'</div>'+
+(list.map(o=>job(o)).join('')||empty('해당 일정이 없습니다.'))+'</div>'
+$('date').onchange=e=>{if(e.target.value){day=e.target.value;render()}}
+}else{
+$('main').innerHTML='<div class="stack"><h1>주문 내역</h1><input id="q" type="search" placeholder="거래처, 품목, 주소, 전화번호 검색" aria-label="주문 검색" value="'+esc(needle)+'"><div class="bar"><input type="date" style="width:auto" aria-label="주문 날짜" id="when" value="'+when+'">'+act('clear','전체 기간','light')+'<b id="total"></b></div><div class="jobs" id="results"></div></div>'
+$('q').oninput=e=>{needle=e.target.value;results()};$('when').onchange=e=>{when=e.target.value;results()};results()}}
+function results(){
+const clean=s=>s.toLowerCase().replace(/[\s-]/g,'')
+const rows=db.jobs.filter(o=>(!when||o.day===when)&&clean([o.name,o.goods,o.addr,o.tel,o.note,o.owner].join(' ')).includes(clean(needle))).sort((a,b)=>sort(b,a))
+$('total').textContent=rows.length+'건';$('results').innerHTML=rows.map(o=>job(o,true)).join('')||empty('일치하는 기록이 없습니다.')}
+
+function stock(){
+$('main').innerHTML='<div class="stack"><div class="bar"><h1>창고 재고</h1>'+act('item','＋ 품목 등록','primary')+'</div><small>입출고를 직접 기록하세요. 주문 완료 시 자동 차감되지 않습니다.</small><div class="pair">'+db.items.map(i=>'<div class="card"><div class="bar"><h3>'+esc(i.name)+'</h3>'+chip(i.loc)+'</div><p class="line"><b style="font-size:26px">'+i.qty+'</b> '+esc(i.unit)+' '+(i.qty<=i.min?chip('보충 필요','orange'):'')+'</p><small>최소 수량 '+i.min+esc(i.unit)+'</small><hr><div class="actions">'+act('in','＋ 입고','primary',i.id)+act('out','− 출고','light',i.id)+'</div></div>').join('')+'</div><section class="card"><h2>최근 입출고</h2>'+ (db.log.slice(0,12).map(x=>'<hr><div class="bar"><b>'+esc(x.name)+'</b>'+chip(x.delta,x.delta.startsWith('+')?'':'orange')+'</div><small>'+esc([x.at,x.by,x.reason].filter(Boolean).join(' · '))+'</small>').join('')||'<p class="hint">아직 입출고 기록이 없습니다.</p>')+'</section></div>'}
+const dlg=$('modal')
+function form(title,body,submit,action){
+dlg.innerHTML='<form class="stack"><div class="bar"><h2>'+title+'</h2>'+act('close','닫기','plain')+'</div>'+body+'<button class="big primary" type="submit">'+submit+'</button></form>'
+dlg.querySelector('form').onsubmit=e=>{e.preventDefault();const values=Object.fromEntries(new FormData(e.target));for(const k in values)values[k]=values[k].trim();action(values)}
+if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+const field=(name,label,v='',type='text',extra='')=>'<label>'+label+'<input name="'+name+'" type="'+type+'" value="'+esc(v)+'" '+extra+'></label>'
+const choice=(name,label,values,v)=>'<label>'+label+'<select name="'+name+'">'+values.map(t=>'<option value="'+t+'" '+(t===v?'selected':'')+'>'+(t||'미배정')+'</option>').join('')+'</select></label>'
+function commit(msg){dlg.close();persist();render();notify(msg)}
+
+function edit(o,old=false,warning=''){
+const plan=o.type===types[2]
+form(plan?'일정 입력':old?'주문 수정':'주문 확인',
+(warning?'<div class="chip orange">'+esc(warning)+'</div>':'')+
+'<div class="pair">'+choice('type','구분',types,o.type)+choice('owner','담당자',['',...roles],o.owner)+'</div><div class="pair">'+field('day','날짜',o.day,'date','required')+field('time','약속 시각',o.time,'time','required')+'</div>'+
+field('name',plan?'일정 제목':'거래처 · 주문자',o.name,'text','required maxlength="100"')+
+field('goods',plan?'할 일':'품목과 수량',o.goods,'text','required maxlength="160"')+
+field('addr','주소 · 장소',o.addr)+field('tel','전화번호',o.tel,'tel')+
+field('note','요청사항',o.note)+
+(old?choice('state','처리 상태',['접수','배달 중','수령 준비','완료','취소'],o.state):''),
+old?'변경 저장':plan?'일정 등록':'주문 등록',v=>{
+if(!v.name||!v.goods)return alert('제목과 내용을 확인해 주세요.')
+if(v.state==='취소'&&o.state!=='취소'&&!confirm('취소한 주문도 내역에 남습니다. 취소하시겠습니까?'))return
+if(v.state==='배달 중'&&v.type!=='배달'||v.state==='수령 준비'&&v.type!=='매장 수령'||!v.owner&&['배달 중','수령 준비'].includes(v.state))return alert('처리 상태, 구분과 담당자를 확인해 주세요.')
+if(!old&&db.jobs.some(x=>x.name===v.name&&x.day===v.day&&x.time===v.time&&x.state!=='취소')&&!confirm('같은 시각에 같은 이름으로 등록한 기록이 있습니다. 더 추가할까요?'))return
+if(old)Object.assign(o,v);else db.jobs.push({...v,id:uid(),state:'접수'})
+day=v.day;tab=0;filter='';commit(old?'변경했습니다.':day+' '+v.time+' 일정에 등록했습니다.');window.scrollTo(0,0)})}
+function parse(raw,base){
+const nums={'한':1,'두':2,'세':3,'네':4,'다섯':5,'여섯':6,'일곱':7,'여덟':8,'아홉':9,'열':10,'열한':11,'열두':12}
+let s=raw.trim().replace(/(열한|열두|한|두|세|네|다섯|여섯|일곱|여덟|아홉|열)\s*(?=시|박스|개|포|묶음|병|봉지)/g,(_,n)=>nums[n])
+let d=date(base),t='',uncertain=false
+const rel=s.match(/(\d+)\s*(시간|분)\s*(?:후|뒤)(?:에)?/),abs=s.match(/(오전|오후|저녁|아침)?\s*(\d{1,2})\s*(?:시\s*(?:(\d{1,2})분|반)?|:(\d\d))\s*(?:쯤|에|까지)?/)
+if(rel){const then=plus(base,+rel[1]*(rel[2]==='시간'?60:1));d=date(then);t=tm(then);s=s.replace(rel[0],'')}
+else if(abs){
+let h=+abs[2],m=+(abs[3]||abs[4]||(abs[0].includes('반')?30:0))
+if(h<=12&&abs[1])h=(h%12)+(/오후|저녁/.test(abs[1])?12:0)
+else if(h<=12)uncertain=true
+if(h<24&&m<60&&!uncertain)t=pad(h)+':'+pad(m)
+if(s.includes('내일'))d=step(d,1);if(s.includes('모레'))d=step(d,2)
+s=s.replace(abs[0],'')}
+let type=/수령|픽업|찾으러/.test(s)?types[1]:types[0]
+s=s.replace(/오늘|내일|모레/g,'').trim()
+const parts=s.split(/(?:배달|배송|수령|픽업)(?:해\s*줘|해\s*주세요)?|[,，]/)
+const head=parts.shift().trim(),match=head.match(/^(.+?)(?:으로|로|에|에서)?\s+(.+)$/)
+const name=match?match[1]:head,goods=match?match[2]:''
+const prior=db.jobs.slice().reverse().find(x=>x.name===name&&x.type!==types[2])
+return {name,goods,day:d,time:t,type,note:parts.map(a=>a.trim()).filter(Boolean).join(' '),addr:prior?.addr||'',tel:prior?.tel||''}}
+function stopMic(){if(rec){let r=rec;rec=null;r.abort()}}
+dlg.addEventListener('close',stopMic)
+function voice(){
+const base=new Date()
+form('말로 주문 받기','<div class="actions">'+act('record',icon('mic')+'마이크 켜기','call')+'</div><div class="muted" id="listening">마이크를 켜고 주문을 말씀하세요. 키보드 받아쓰기나 직접 입력도 가능합니다.</div><textarea rows="4" name="speech" id="speech" required aria-label="주문 내용" placeholder="두 시간 뒤 거래처F로 생수 세 박스 배달, 뒷문으로"></textarea><div class="actions">'+act('sample','예시 문장 넣기','light')+'</div><small>체험판은 예시 문장 형식을 기준으로 정리합니다. 브라우저 음성 인식 서비스에 음성이 전달될 수 있으니 예시만 사용하세요.</small>','내용 정리하기',v=>{
+if(!v.speech)return;stopMic();const o=parse(v.speech,base);edit(o,false,(o.time?'날짜와 수량을 확인해 주세요. ':'약속 시각을 직접 선택해 주세요. ')+'받은 말 · '+v.speech)})}
+
+function mic(){
+const msg=$('listening'), SR=window.SpeechRecognition||window.webkitSpeechRecognition
+if(!SR){msg.textContent='이 브라우저에서는 키보드의 마이크나 직접 입력을 이용하세요.';return}
+if(rec){rec.stop();return}
+try{
+const r=rec=new SR();r.lang='ko-KR';r.interimResults=false
+msg.textContent='듣고 있습니다. 주문을 말씀하세요.'
+r.onresult=e=>{if(rec!==r)return;$('speech').value=e.results[0][0].transcript;msg.textContent='받아쓴 내용을 확인하고 고쳐 주세요.'}
+r.onerror=()=>{if(rec===r)msg.textContent='음성을 받지 못했습니다. 마이크 권한을 확인하거나 직접 입력하세요.'}
+r.onend=()=>{if(rec===r){rec=null;if(msg.textContent.startsWith('듣고'))msg.textContent='다시 말씀하시거나 직접 입력하세요.'}}
+r.start()}catch{rec=null;msg.textContent='직접 입력하거나 키보드 받아쓰기를 이용하세요.'}}
+function inventory(a,i){
+if(a==='item')return form('품목 등록',field('name','품목명','','text','required')+field('unit','단위','박스','text','required')+field('loc','위치','','text','required')+'<div class="pair">'+field('qty','현재 수량',0,'number','min="0" required')+field('min','최소 수량',0,'number','min="0" required')+'</div>','품목 등록',v=>{
+if(!v.name||!v.unit||!v.loc)return alert('품목, 단위, 위치를 확인해 주세요.')
+if(db.items.some(x=>x.name===v.name&&x.loc===v.loc))return alert('같은 위치에 등록된 품목입니다.')
+db.items.push({...v,qty:+v.qty,min:+v.min,id:uid()});commit('등록했습니다.')})
+const plus=a==='in'
+form(esc(i.name)+(plus?' 입고':' 출고'),'<p>현재 '+i.qty+esc(i.unit)+'</p>'+field('qty','수량',1,'number','required min="1"')+field('reason','사유'),plus?'입고 기록':'출고 기록',v=>{
+const n=(plus?1:-1)*Number(v.qty)
+if(i.qty+n<0)return alert('현재 재고보다 많이 출고할 수 없습니다.')
+i.qty+=n;db.log.unshift({name:i.name,at:new Date().toLocaleString('ko-KR'),by:$('who').value,reason:v.reason,delta:(n>0?'+':'')+n+i.unit});commit('재고를 변경했습니다.')})}
+
+document.addEventListener('click',e=>{
+const b=e.target.closest('button[data-do]');if(!b)return
+const {do:a,id}=b.dataset,o=db.jobs.find(x=>x.id===id),who=$('who').value
+if(a==='close'){stopMic();dlg.close();return}
+if(a==='voice')return voice()
+if(a==='sample'){stopMic();$('speech').value='두 시간 뒤 거래처F로 생수 세 박스 배달, 뒷문으로';$('listening').textContent='예시가 입력되었습니다.';return}
+if(a==='record')return mic()
+if(a==='edit')return edit(o,true)
+if(a==='copy')return edit({...o,time:'',day:today(),owner:''})
+if(a==='new'||a==='schedule')return edit({day:tab===0?day:today(),type:types[a==='schedule'?2:0],owner:a==='schedule'?who:''})
+if(['item','in','out'].includes(a))return inventory(a,db.items.find(i=>i.id===id))
+if(a==='take'){o.owner=who;return commit(who+' 담당으로 배정했습니다.')}
+if(a==='advance'){
+o.state=o.state==='접수'&&o.type!==types[2]?(o.type===types[0]?'배달 중':'수령 준비'):'완료'
+return commit(o.name+' · '+o.state)}
+
+if(a==='nav'||a==='warehouse'){tab=a==='warehouse'?2:+id;window.scrollTo(0,0)}
+if(a==='filter')filter=id
+if(a==='prev'||a==='next'||a==='today'){day=a==='today'?today():step(day,a==='prev'?-1:1);filter=''}
+if(a==='clear'){needle=when=''}
+if(a==='reset'&&confirm('이 브라우저에 입력한 체험판 기록을 모두 지우고 예시로 바꿀까요?')){
+day=today();db=initial();tab=0;filter=needle=when='';persist()}
+render()})
+render();setInterval(()=>{if(!dlg.open&&tab===0&&document.activeElement===document.body)render()},60000)
+</script></body></html>
